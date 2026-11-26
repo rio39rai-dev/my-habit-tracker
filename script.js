@@ -1,5 +1,5 @@
 //表の見出し
-const habits = ["walk", "squat", "sit-up", "decollete"];
+let habits = JSON.parse(localStorage.getItem("habits")) || ["walk", "squat", "sit-up", "decollete"];
 
 const header = document.getElementById("habit-header");
 
@@ -14,6 +14,10 @@ const prevButton = document.getElementById("prev-month");
 const nextButton = document.getElementById("next-month");
 const currentMonth = document.getElementById("current-month");
 
+//メニュー追加ボタン
+const newHabitInput = document.getElementById("new-habit");
+const addHabitButton = document.getElementById("add-habit");
+
 //表の本体
 const body = document.getElementById("habit-body");
 
@@ -25,6 +29,21 @@ function updateMonthLabel() { //年月を表示
         year: "numeric"
     });
 }
+
+//メニューの追加
+function addMenu(){
+    const newHabit = newHabitInput.value;
+
+    console.log(newHabit);
+
+    if (newHabit == ""){
+        return;
+    }
+    habits.push(newHabit);
+    localStorage.setItem("habits", JSON.stringify(habits));
+    newHabitInput.value = "";
+}
+
 //表の生成
 function renderTable(){
     body.innerHTML = ""; //表本体を空にする
@@ -107,5 +126,10 @@ nextButton.addEventListener("click", () => { //次の月に進む
         year++;
     }
     updateMonthLabel();
+    renderTable();
+});
+
+addHabitButton.addEventListener("click" , () => {
+    addMenu();
     renderTable();
 });
