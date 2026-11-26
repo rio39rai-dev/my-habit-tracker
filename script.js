@@ -5,21 +5,9 @@ const header = document.getElementById("habit-header");
 
 const row = document.createElement("tr");
 
-const habitHeader = document.createElement("th");
-habitHeader.textContent = "menu";
-header.appendChild(habitHeader);
-
 let year = 2026;
 let month = 12;
 
-/*
-habits.forEach(habit => {
-    const habitHeader = document.createElement("th");
-    habitHeader.textContent = habit;
-    row.appendChild(habitHeader);
-});
-header.appendChild(row);
-*/
 
 //月切り替えボタン
 const prevButton = document.getElementById("prev-month");
@@ -28,10 +16,7 @@ const currentMonth = document.getElementById("current-month");
 
 //表の本体
 const body = document.getElementById("habit-body");
-/*
-let year = 2026;
-let month = 12;
-*/
+
 
 function updateMonthLabel() { //年月を表示
     const date = new Date(year, month -1);
@@ -42,11 +27,17 @@ function updateMonthLabel() { //年月を表示
 }
 //表の生成
 function renderTable(){
-    body.innerHTML = "";
+    body.innerHTML = ""; //表本体を空にする
+    header.innerHTML = ""; //表のヘッダーを空にする
 
     const daysInMonth = new Date(year, month, 0).getDate(); //(month)月の最終日を取得
 
-    //日付ヘッダーの作成
+    //menuの作成
+    const habitHeader = document.createElement("th");
+    habitHeader.textContent = "menu";
+    header.appendChild(habitHeader);
+
+    //日付ヘッダーの作成    
     for (let i = 1; i <= daysInMonth; i++){
         const dateHeader = document.createElement("th");
         dateHeader.textContent = `${i}`;
@@ -95,6 +86,7 @@ function renderTable(){
     });
 }
 
+
 updateMonthLabel();
 renderTable();
 
@@ -117,5 +109,3 @@ nextButton.addEventListener("click", () => { //次の月に進む
     updateMonthLabel();
     renderTable();
 });
-
-
