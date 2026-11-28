@@ -63,6 +63,7 @@ function renderTable(){
     const habitHeader = document.createElement("th");
     habitHeader.textContent = "menu";
     header.appendChild(habitHeader);
+    habitHeader.classList.add("habitHeader-menu");
 
     //日付ヘッダーの作成    
     for (let i = 1; i <= daysInMonth; i++){
@@ -76,12 +77,14 @@ function renderTable(){
         const dataRow = document.createElement("tr");
 
         const habitData = document.createElement("th");
+        habitData.classList.add("habit-name-cell");
 
         const habitName = document.createElement("span");
         habitName.textContent = habit ;
 
         const deleteHabitButton = document.createElement("button");
         deleteHabitButton.textContent = "×";
+        deleteHabitButton.classList.add("delete-habit-button");
 
         //削除ボタンの処理
         deleteHabitButton.addEventListener("click" , () => {
