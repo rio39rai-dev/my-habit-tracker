@@ -30,11 +30,9 @@ function updateMonthLabel() { //年月を表示
     });
 }
 
-//メニューの追加
-function addMenu(){
+//Habitの追加
+function addHabit(){
     const newHabit = newHabitInput.value;
-
-    console.log(newHabit);
 
     if (newHabit == ""){
         return;
@@ -42,6 +40,12 @@ function addMenu(){
     habits.push(newHabit);
     localStorage.setItem("habits", JSON.stringify(habits));
     newHabitInput.value = "";
+}
+
+//Habitの削除(記録は保存されたまま)
+function deleteHabit(habit){
+    habits = habits.filter(item => item !== habit);
+    localStorage.setItem("habits", JSON.stringify(habits));
 }
 
 //表の生成
@@ -63,11 +67,27 @@ function renderTable(){
         header.appendChild(dateHeader);
     }
 
+    //マスの作成
     habits.forEach(habit =>{
         const dataRow = document.createElement("tr");
 
         const habitData = document.createElement("th");
-        habitData.textContent = habit ;
+
+        const habitName = document.createElement("span");
+        habitName.textContent = habit ;
+
+        const deleteHabitButton = document.createElement("button");
+        deleteHabitButton.textContent = "×";
+
+        //削除ボタンの処理
+        deleteHabitButton.addEventListener("click" , () => {
+            deleteHabit(habit);
+            renderTable();
+        })
+
+        habitData.appendChild(habitName);
+        habitData.appendChild(deleteHabitButton);
+
         dataRow.appendChild(habitData);
 
         for (let i = 1; i <= daysInMonth; i++){
@@ -130,6 +150,6 @@ nextButton.addEventListener("click", () => { //次の月に進む
 });
 
 addHabitButton.addEventListener("click" , () => {
-    addMenu();
+    addHabit();
     renderTable();
 });
