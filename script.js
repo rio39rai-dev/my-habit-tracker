@@ -32,9 +32,13 @@ function updateMonthLabel() { //年月を表示
 
 //Habitの追加
 function addHabit(){
-    const newHabit = newHabitInput.value;
+    const newHabit = newHabitInput.value.trim();
 
     if (newHabit == ""){
+        return;
+    }
+    if (habits.includes(newHabit)){
+        alert("このmenuはすでに登録されています");
         return;
     }
     habits.push(newHabit);
